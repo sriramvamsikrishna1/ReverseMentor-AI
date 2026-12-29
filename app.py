@@ -18,6 +18,11 @@ import os
 # LOGIN AND SIGNUP PAGE
 # ==========================================
 
+
+# ==========================================
+# LOGIN AND SIGNUP PAGE
+# ==========================================
+
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 
@@ -31,29 +36,49 @@ if not st.session_state.logged_in:
     }
 
     .block-container {
-        max-width: 480px;
-        padding-top: 2rem;
-        padding-bottom: 2rem;
+        max-width: 480px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding-top: 5rem !important;
+        padding-bottom: 2rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        box-sizing: border-box;
+    }
+
+    [data-testid="stMainBlockContainer"] {
+        box-sizing: border-box;
+    }
+
+    [data-testid="stVerticalBlockBorderWrapper"],
+    [data-testid="stVerticalBlockBorderWrapper"] > div,
+    [data-testid="stVerticalBlock"][data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #ffffff !important;
+        border-radius: 20px !important;
     }
 
     [data-testid="stVerticalBlockBorderWrapper"] {
-        background: white;
         border: 1px solid #e2e8f0;
-        border-radius: 20px;
-        padding: 24px;
+        padding: 20px;
+        box-shadow: 0 8px 30px rgba(79,70,229,0.08);
+    }
+
+    .st-key-login_card {
+        background: #ffffff !important;
+        border-radius: 20px !important;
         box-shadow: 0 8px 30px rgba(79,70,229,0.08);
     }
 
     .login-logo {
         background: #e0e7ff;
-        width: 58px;
-        height: 58px;
-        border-radius: 16px;
-        margin: 0 auto 12px;
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        margin: 0 auto 8px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 30px;
+        font-size: 28px;
     }
 
     .login-title {
@@ -68,20 +93,25 @@ if not st.session_state.logged_in:
         text-align: center;
         color: #64748b;
         font-size: 13px;
-        margin: 6px 0 16px;
+        margin: 4px 0 8px;
     }
 
     .login-heading {
         font-size: 21px;
         font-weight: 650;
         color: #172033;
-        margin: 4px 0 8px;
+        margin: 4px 0 4px;
     }
 
     .stButton button {
         border-radius: 10px;
         min-height: 44px;
         font-weight: 600;
+    }
+
+    .stButton button[kind="primary"] {
+        background: #4f46e5 !important;
+        color: white !important;
     }
 
     .stTextInput input {
@@ -114,7 +144,7 @@ if not st.session_state.logged_in:
     </style>
     """, unsafe_allow_html=True)
 
-    with st.container(border=True):
+    with st.container(border=True, key="login_card"):
 
         st.markdown("""
         <div class="login-logo">🧠</div>
@@ -125,6 +155,8 @@ if not st.session_state.logged_in:
         """, unsafe_allow_html=True)
 
         login, signup = st.tabs(["Login", "Sign Up"])
+
+        # LOGIN
 
         with login:
 
@@ -151,12 +183,18 @@ if not st.session_state.logged_in:
                 type="primary",
                 use_container_width=True
             ):
+
                 if name.strip() and password == "demo123":
+
                     st.session_state.username = name.strip()
                     st.session_state.logged_in = True
                     st.rerun()
+
                 else:
+
                     st.error("Invalid username or password.")
+
+        # SIGNUP
 
         with signup:
 
@@ -190,16 +228,21 @@ if not st.session_state.logged_in:
                 type="primary",
                 use_container_width=True
             ):
+
                 if not name.strip():
+
                     st.warning("Please enter your name.")
 
                 elif password != confirm:
+
                     st.error("Passwords do not match.")
 
                 elif password != "demo123":
+
                     st.error("Invalid access password.")
 
                 else:
+
                     st.session_state.username = name.strip()
                     st.session_state.logged_in = True
                     st.rerun()
