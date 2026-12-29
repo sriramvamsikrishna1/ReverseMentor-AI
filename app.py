@@ -486,12 +486,12 @@ st.markdown("""
     font-weight: 600;
 }
 
-[data-testid="stProgress"] div[role="progressbar"] {
-    background-color: #e2e8f0 !important;
+[data-testid="stProgress"] div[role="progressbar"] > div {
+    background-color: #dbe2ea !important;
     border-radius: 10px !important;
 }
 
-[data-testid="stProgress"] div[role="progressbar"] > div {
+[data-testid="stProgress"] div[role="progressbar"] > div > div {
     background-color: #4f46e5 !important;
     border-radius: 10px !important;
 }
