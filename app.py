@@ -13,8 +13,6 @@ import os
 # ==========================================
 # 1. PAGE CONFIGURATION
 # ==========================================
-# LOGIN AND SIGNUP PAGE
-
 
 # ==========================================
 # LOGIN AND SIGNUP PAGE
@@ -113,15 +111,6 @@ if not st.session_state.logged_in:
         display: none;
     }
 
-    .demo-note {
-        background: #eef2ff;
-        color: #4338ca;
-        border-radius: 8px;
-        padding: 10px;
-        text-align: center;
-        font-size: 13px;
-    }
-
     </style>
     """, unsafe_allow_html=True)
 
@@ -167,7 +156,7 @@ if not st.session_state.logged_in:
                     st.session_state.logged_in = True
                     st.rerun()
                 else:
-                    st.error("Invalid username or demo password.")
+                    st.error("Invalid username or password.")
 
         with signup:
 
@@ -184,7 +173,7 @@ if not st.session_state.logged_in:
 
             password = st.text_input(
                 "Password",
-                placeholder="Enter demo password",
+                placeholder="Enter your password",
                 type="password",
                 key="signup_password"
             )
@@ -203,25 +192,27 @@ if not st.session_state.logged_in:
             ):
                 if not name.strip():
                     st.warning("Please enter your name.")
+
                 elif password != confirm:
                     st.error("Passwords do not match.")
+
                 elif password != "demo123":
-                    st.error("Please use the demo password.")
+                    st.error("Invalid access password.")
+
                 else:
                     st.session_state.username = name.strip()
                     st.session_state.logged_in = True
                     st.rerun()
 
         st.markdown("""
-        <div class="demo-note">
-            Demo password: <b>demo123</b>
-        </div>
         <div class="login-caption">
-            Prototype only. Do not enter real passwords.
+            Your personal AI learning mentor.<br>
+            Demo access only. Do not use real passwords.
         </div>
         """, unsafe_allow_html=True)
 
     st.stop()
+
 
 # ==========================================
 # 2. GEMINI API
