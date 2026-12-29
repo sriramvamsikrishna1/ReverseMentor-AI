@@ -13,7 +13,53 @@ import os
 # ==========================================
 # 1. PAGE CONFIGURATION
 # ==========================================
+# LOGIN AND SIGNUP PAGE
 
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+
+if not st.session_state.logged_in:
+
+    left, center, right = st.columns([1, 1.5, 1])
+
+    with center:
+        with st.container(border=True):
+
+            st.title("🧠 ReverseMentor AI")
+            st.caption("Learn by teaching. Master by explaining.")
+
+            login, signup = st.tabs(["Login", "Sign Up"])
+
+            with login:
+                st.subheader("Welcome back!")
+
+                name = st.text_input("Username", key="login_name")
+
+                if st.button("Login", use_container_width=True):
+                    if name.strip():
+                        st.session_state.username = name.strip()
+                        st.session_state.logged_in = True
+                        st.rerun()
+                    else:
+                        st.warning("Please enter your username.")
+
+            with signup:
+                st.subheader("Create your profile")
+
+                name = st.text_input("Full name", key="signup_name")
+
+                if st.button("Create Account", use_container_width=True):
+                    if name.strip():
+                        st.session_state.username = name.strip()
+                        st.session_state.logged_in = True
+                        st.rerun()
+                    else:
+                        st.warning("Please enter your name.")
+
+            st.caption("Demo access — no permanent account is created.")
+
+    st.stop()
+    
 st.set_page_config(
     page_title="ReverseMentor AI",
     page_icon="🧠",
