@@ -692,66 +692,124 @@ def submit_answer():
 # 10. DASHBOARD STYLING
 # ==========================================
 
+
+# ==========================================
+# 10. CSS STYLING
+# ==========================================
+
 st.markdown("""
 <style>
 
+/* Main background */
+
 .stApp {
-    background: #f3f4fa;
+    background-color: #f3f4fa !important;
     color: #172033;
 }
+
+/* Full-width dashboard with safe top spacing */
+
+[data-testid="stMainBlockContainer"],
+.block-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-top: 6rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    box-sizing: border-box !important;
+}
+
+/* Header */
+
+[data-testid="stHeader"] {
+    background-color: #f3f4fa !important;
+}
+
+/* Left sidebar */
 
 [data-testid="stSidebar"] {
-    background: #f7f7fc;
+    background-color: #f7f7fc !important;
+    width: 260px !important;
+    min-width: 260px !important;
 }
 
-.stApp h1, .stApp h2, .stApp h3,
-.stApp p, .stApp label {
+/* Dashboard text */
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp p,
+.stApp label {
     color: #172033;
 }
 
-[data-testid="stVerticalBlockBorderWrapper"] {
-    background: white;
-    border-radius: 14px;
+/* White dashboard cards */
+
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stVerticalBlock"][style*="border"] {
+    background-color: #ffffff !important;
+    border-radius: 14px !important;
 }
 
+/* Buttons */
+
 .stButton button {
-    border-radius: 9px;
+    border-radius: 9px !important;
+    min-height: 42px;
 }
+
+/* Primary button text */
+
+button[kind="primary"],
+button[kind="primary"] p {
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
+}
+
+/* Voice input accordion */
 
 [data-testid="stExpander"] summary p {
     color: #4338ca !important;
     font-weight: 600;
 }
 
+/* Progress bar track */
+
 [data-testid="stProgress"] div[role="progressbar"] > div {
     background-color: #dbe2ea !important;
     border-radius: 10px !important;
 }
+
+/* Progress bar fill */
 
 [data-testid="stProgress"] div[role="progressbar"] > div > div {
     background-color: #4f46e5 !important;
     border-radius: 10px !important;
 }
 
-/* Full-width dashboard */
+/* Reduce excessive divider spacing */
 
-.block-container {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
-    padding-top: 2rem !important;
+.stApp hr {
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
 }
 
-/* Reduce sidebar width */
+/* Responsive layout */
 
-[data-testid="stSidebar"] {
-    width: 260px !important;
-    min-width: 260px !important;
+@media (max-width: 768px) {
+
+    [data-testid="stMainBlockContainer"],
+    .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
 }
 
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # ==========================================
