@@ -697,6 +697,11 @@ def submit_answer():
 # 10. CSS STYLING
 # ==========================================
 
+
+# ==========================================
+# 10. CSS STYLING
+# ==========================================
+
 st.markdown("""
 <style>
 
@@ -707,16 +712,13 @@ st.markdown("""
     color: #172033;
 }
 
-/* Full-width dashboard with safe top spacing */
+/* Full-width dashboard */
 
 [data-testid="stMainBlockContainer"],
 .block-container {
     max-width: 100% !important;
     width: 100% !important;
-    padding-top: 6rem !important;
-    padding-bottom: 3rem !important;
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
+    padding: 4.5rem 1.5rem 2rem !important;
     box-sizing: border-box !important;
 }
 
@@ -734,6 +736,16 @@ st.markdown("""
     min-width: 260px !important;
 }
 
+[data-testid="stSidebarUserContent"] {
+    padding-top: 4.5rem !important;
+}
+
+/* Align centre and right panels */
+
+[data-testid="stHorizontalBlock"] {
+    align-items: flex-start !important;
+}
+
 /* Dashboard text */
 
 .stApp h1,
@@ -744,9 +756,15 @@ st.markdown("""
     color: #172033;
 }
 
-/* White dashboard cards */
+.stApp h1 {
+    font-size: 32px !important;
+    padding-top: 0 !important;
+}
+
+/* Dashboard cards */
 
 [data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stVerticalBlockBorderWrapper"] > div,
 [data-testid="stVerticalBlock"][style*="border"] {
     background-color: #ffffff !important;
     border-radius: 14px !important;
@@ -759,15 +777,13 @@ st.markdown("""
     min-height: 42px;
 }
 
-/* Primary button text */
-
 button[kind="primary"],
 button[kind="primary"] p {
     background-color: #4f46e5 !important;
     color: #ffffff !important;
 }
 
-/* Voice input accordion */
+/* Voice input */
 
 [data-testid="stExpander"] summary p {
     color: #4338ca !important;
@@ -788,27 +804,26 @@ button[kind="primary"] p {
     border-radius: 10px !important;
 }
 
-/* Reduce excessive divider spacing */
+/* Compact divider spacing */
 
 .stApp hr {
-    margin-top: 1rem !important;
-    margin-bottom: 1rem !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
 }
 
 /* Responsive layout */
 
 @media (max-width: 768px) {
-
     [data-testid="stMainBlockContainer"],
     .block-container {
         padding-left: 1rem !important;
         padding-right: 1rem !important;
     }
-
 }
 
 </style>
 """, unsafe_allow_html=True)
+
 
 
 
