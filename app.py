@@ -15,72 +15,213 @@ import os
 # ==========================================
 # LOGIN AND SIGNUP PAGE
 
+
+# ==========================================
 # LOGIN AND SIGNUP PAGE
+# ==========================================
 
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 
 if not st.session_state.logged_in:
 
-    left, center, right = st.columns([1, 1.5, 1])
+    st.markdown("""
+    <style>
 
-    with center:
-        with st.container(border=True):
+    .stApp {
+        background: #f3f4fa;
+    }
 
-            st.title("🧠 ReverseMentor AI")
-            st.caption("Learn by teaching. Master by explaining.")
+    .block-container {
+        max-width: 480px;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
 
-            login, signup = st.tabs(["Login", "Sign Up"])
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 8px 30px rgba(79,70,229,0.08);
+    }
 
-            with login:
-                st.subheader("Welcome back!")
+    .login-logo {
+        background: #e0e7ff;
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        margin: 0 auto 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+    }
 
-                name = st.text_input("Username", key="login_name")
-                password = st.text_input(
-                    "Password", type="password", key="login_password"
-                )
+    .login-title {
+        text-align: center;
+        font-size: 27px;
+        font-weight: 750;
+        color: #4338ca;
+        margin: 0;
+    }
 
-                if st.button("Login", use_container_width=True, type="primary"):
-                    if name.strip() and password == "demo123":
-                        st.session_state.username = name.strip()
-                        st.session_state.logged_in = True
-                        st.rerun()
-                    else:
-                        st.error("Enter your username and the demo password.")
+    .login-caption {
+        text-align: center;
+        color: #64748b;
+        font-size: 13px;
+        margin: 6px 0 16px;
+    }
 
-            with signup:
-                st.subheader("Create your profile")
+    .login-heading {
+        font-size: 21px;
+        font-weight: 650;
+        color: #172033;
+        margin: 4px 0 8px;
+    }
 
-                name = st.text_input("Full name", key="signup_name")
-                password = st.text_input(
-                    "Password", type="password", key="signup_password"
-                )
-                confirm = st.text_input(
-                    "Confirm Password", type="password", key="confirm_password"
-                )
+    .stButton button {
+        border-radius: 10px;
+        min-height: 44px;
+        font-weight: 600;
+    }
 
-                if st.button("Create Account", use_container_width=True, type="primary"):
-                    if not name.strip():
-                        st.warning("Please enter your name.")
-                    elif password != confirm:
-                        st.error("Passwords do not match.")
-                    elif password != "demo123":
-                        st.error("Please use the demo password.")
-                    else:
-                        st.session_state.username = name.strip()
-                        st.session_state.logged_in = True
-                        st.rerun()
+    .stTextInput input {
+        border-radius: 8px;
+    }
 
-            st.info("Demo password: demo123")
-            st.caption("Prototype only. Do not enter real passwords.")
+    [data-baseweb="tab-list"] {
+        background: #f1f1f9;
+        border-radius: 10px;
+        padding: 4px;
+        gap: 4px;
+    }
+
+    [data-baseweb="tab"] {
+        flex: 1;
+        justify-content: center;
+        border-radius: 8px;
+    }
+
+    [data-baseweb="tab"][aria-selected="true"] {
+        background: white;
+        color: #4338ca;
+        font-weight: 600;
+    }
+
+    [data-baseweb="tab-highlight"] {
+        display: none;
+    }
+
+    .demo-note {
+        background: #eef2ff;
+        color: #4338ca;
+        border-radius: 8px;
+        padding: 10px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
+
+    with st.container(border=True):
+
+        st.markdown("""
+        <div class="login-logo">🧠</div>
+        <div class="login-title">ReverseMentor AI</div>
+        <div class="login-caption">
+            Learn by teaching. Master by explaining.
+        </div>
+        """, unsafe_allow_html=True)
+
+        login, signup = st.tabs(["Login", "Sign Up"])
+
+        with login:
+
+            st.markdown(
+                '<div class="login-heading">Welcome back!</div>',
+                unsafe_allow_html=True
+            )
+
+            name = st.text_input(
+                "Username",
+                placeholder="Enter your username",
+                key="login_name"
+            )
+
+            password = st.text_input(
+                "Password",
+                placeholder="Enter your password",
+                type="password",
+                key="login_password"
+            )
+
+            if st.button(
+                "Login",
+                type="primary",
+                use_container_width=True
+            ):
+                if name.strip() and password == "demo123":
+                    st.session_state.username = name.strip()
+                    st.session_state.logged_in = True
+                    st.rerun()
+                else:
+                    st.error("Invalid username or demo password.")
+
+        with signup:
+
+            st.markdown(
+                '<div class="login-heading">Create your profile</div>',
+                unsafe_allow_html=True
+            )
+
+            name = st.text_input(
+                "Full Name",
+                placeholder="Enter your name",
+                key="signup_name"
+            )
+
+            password = st.text_input(
+                "Password",
+                placeholder="Enter demo password",
+                type="password",
+                key="signup_password"
+            )
+
+            confirm = st.text_input(
+                "Confirm Password",
+                placeholder="Confirm your password",
+                type="password",
+                key="confirm_password"
+            )
+
+            if st.button(
+                "Create Account",
+                type="primary",
+                use_container_width=True
+            ):
+                if not name.strip():
+                    st.warning("Please enter your name.")
+                elif password != confirm:
+                    st.error("Passwords do not match.")
+                elif password != "demo123":
+                    st.error("Please use the demo password.")
+                else:
+                    st.session_state.username = name.strip()
+                    st.session_state.logged_in = True
+                    st.rerun()
+
+        st.markdown("""
+        <div class="demo-note">
+            Demo password: <b>demo123</b>
+        </div>
+        <div class="login-caption">
+            Prototype only. Do not enter real passwords.
+        </div>
+        """, unsafe_allow_html=True)
 
     st.stop()
-    
-st.set_page_config(
-    page_title="ReverseMentor AI",
-    page_icon="🧠",
-    layout="wide"
-)
 
 # ==========================================
 # 2. GEMINI API
