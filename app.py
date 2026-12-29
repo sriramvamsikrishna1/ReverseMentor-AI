@@ -486,6 +486,16 @@ st.markdown("""
     font-weight: 600;
 }
 
+[data-testid="stProgress"] div[role="progressbar"] {
+    background-color: #e2e8f0 !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stProgress"] div[role="progressbar"] > div {
+    background-color: #4f46e5 !important;
+    border-radius: 10px !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
