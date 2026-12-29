@@ -15,6 +15,8 @@ import os
 # ==========================================
 # LOGIN AND SIGNUP PAGE
 
+# LOGIN AND SIGNUP PAGE
+
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
 
@@ -34,29 +36,43 @@ if not st.session_state.logged_in:
                 st.subheader("Welcome back!")
 
                 name = st.text_input("Username", key="login_name")
+                password = st.text_input(
+                    "Password", type="password", key="login_password"
+                )
 
-                if st.button("Login", use_container_width=True):
-                    if name.strip():
+                if st.button("Login", use_container_width=True, type="primary"):
+                    if name.strip() and password == "demo123":
                         st.session_state.username = name.strip()
                         st.session_state.logged_in = True
                         st.rerun()
                     else:
-                        st.warning("Please enter your username.")
+                        st.error("Enter your username and the demo password.")
 
             with signup:
                 st.subheader("Create your profile")
 
                 name = st.text_input("Full name", key="signup_name")
+                password = st.text_input(
+                    "Password", type="password", key="signup_password"
+                )
+                confirm = st.text_input(
+                    "Confirm Password", type="password", key="confirm_password"
+                )
 
-                if st.button("Create Account", use_container_width=True):
-                    if name.strip():
+                if st.button("Create Account", use_container_width=True, type="primary"):
+                    if not name.strip():
+                        st.warning("Please enter your name.")
+                    elif password != confirm:
+                        st.error("Passwords do not match.")
+                    elif password != "demo123":
+                        st.error("Please use the demo password.")
+                    else:
                         st.session_state.username = name.strip()
                         st.session_state.logged_in = True
                         st.rerun()
-                    else:
-                        st.warning("Please enter your name.")
 
-            st.caption("Demo access — no permanent account is created.")
+            st.info("Demo password: demo123")
+            st.caption("Prototype only. Do not enter real passwords.")
 
     st.stop()
     
@@ -550,6 +566,11 @@ st.markdown("""
 # 11. LEFT SIDEBAR
 # ==========================================
 
+
+# ==========================================
+# 11. LEFT SIDEBAR
+# ==========================================
+
 with st.sidebar:
 
     st.markdown("## ◈ ReverseMentor")
@@ -569,6 +590,13 @@ with st.sidebar:
         label_visibility="collapsed"
     )
 
+    st.divider()
+
+    if st.button("Logout", use_container_width=True):
+        st.session_state.clear()
+        st.rerun()
+
+
 
 # ==========================================
 # 12. CENTRE DASHBOARD
@@ -584,8 +612,8 @@ with main:
 
         if st.session_state.page == "Home":
 
-            st.title("Welcome, Learner 👋")
-
+            st.title(f"Welcome, {st.session_state.username} 👋")
+            
             st.caption(
                 "Learn by teaching. Master by explaining."
             )
@@ -890,7 +918,7 @@ with profile:
 
     with st.container(border=True):
 
-        st.markdown("### 👤 Learner")
+        st.subheader(f"👤 {st.session_state.username}")
         st.caption("ACTIVE LEARNER")
 
         st.divider()
