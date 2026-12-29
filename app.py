@@ -690,6 +690,23 @@ st.markdown("""
     border-radius: 10px !important;
 }
 
+/* Full-width dashboard */
+
+.block-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    padding-top: 2rem !important;
+}
+
+/* Reduce sidebar width */
+
+[data-testid="stSidebar"] {
+    width: 260px !important;
+    min-width: 260px !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -734,7 +751,7 @@ with st.sidebar:
 # 12. CENTRE DASHBOARD
 # ==========================================
 
-main, profile = st.columns([4, 1.4])
+main, profile = st.columns([3.5, 1.2], gap="medium")
 
 history = st.session_state.history
 
